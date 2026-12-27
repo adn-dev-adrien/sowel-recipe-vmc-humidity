@@ -87,7 +87,7 @@ function makeCtx(opts?: {
   if (opts?.withBoost) {
     equipments["boost-1"] = {
       name: "VMC GV",
-      dataBindings: [makeBinding("state", "light_state", "OFF")],
+      dataBindings: [makeBinding("state", "on_off_state", "OFF")],
       orderBindings: [{ alias: "state", category: "toggle_power", type: "boolean" }],
     };
   }

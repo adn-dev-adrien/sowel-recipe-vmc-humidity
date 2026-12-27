@@ -699,6 +699,9 @@ const I18N_FR: RecipeLangPack = {
 // Binding resolution
 // ============================================================
 
+/** On or off: the current name, then the one before Sowel 1.109.0. */
+const ON_OFF_CATEGORIES = ["on_off_state", "light_state"];
+
 function findAlias(
   eq: EquipmentLite | null,
   categories: string[],
@@ -951,9 +954,9 @@ export function createRecipe(): RecipeDefinition {
       const vmcOrderAlias = nativeVmc ? "speed" : (findPowerOrderAlias(vmcEq) ?? "state");
       // What the relay actually reports, so the recipe can tell its own orders
       // from someone else's — and notice when its model of the world is stale.
-      const vmcStateAlias = findAlias(vmcEq, ["light_state"], ["state", "power", "switch"]);
+      const vmcStateAlias = findAlias(vmcEq, ON_OFF_CATEGORIES, ["state", "power", "switch"]);
       const boostStateAlias = boostEq
-        ? findAlias(boostEq, ["light_state"], ["state", "power", "switch"])
+        ? findAlias(boostEq, ON_OFF_CATEGORIES, ["state", "power", "switch"])
         : null;
       const boostOrderAlias = boostEq ? (findPowerOrderAlias(boostEq) ?? "state") : null;
 
